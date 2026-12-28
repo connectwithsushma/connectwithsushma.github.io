@@ -10,6 +10,7 @@
     :root {
       --bg-page: #f8fafc;
       --bg-card: #ffffff;
+      --bg-card-tint: #f1f5f9;
       --bg-slate: #0f172a;
       --bg-slate-soft: #1e293b;
       --text-main: #0f172a;
@@ -20,11 +21,9 @@
       --radius: 12px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -34,10 +33,7 @@
       padding: 16px 20px 28px;
     }
 
-    .sj-container {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
+    .sj-container { max-width: 1080px; margin: 0 auto; }
 
     .sj-topnav {
       display: flex;
@@ -52,19 +48,9 @@
       margin-bottom: 20px;
     }
 
-    .sj-brand {
-      font-weight: 700;
-      color: var(--bg-slate);
-      text-decoration: none;
-      font-size: 1rem;
-    }
+    .sj-brand { font-weight: 700; color: var(--bg-slate); text-decoration: none; font-size: 1rem; }
 
-    .sj-nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .sj-nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
     .sj-nav-links a {
       text-decoration: none;
       color: var(--text-muted);
@@ -73,20 +59,16 @@
       padding: 6px 12px;
       border-radius: 8px;
     }
-
     .sj-nav-links a.active,
-    .sj-nav-links a:hover {
-      background: #e0f2fe;
-      color: var(--accent-dark);
-    }
+    .sj-nav-links a:hover { background: #e0f2fe; color: var(--accent-dark); }
 
     .sj-hero {
       background: linear-gradient(135deg, var(--bg-slate) 0%, var(--bg-slate-soft) 100%);
       color: #ffffff;
       border-radius: 16px;
-      padding: 44px 40px;
+      padding: 40px 38px;
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.05fr 1.1fr;
       gap: 32px;
       align-items: center;
       margin-bottom: 32px;
@@ -104,91 +86,111 @@
 
     .sj-hero h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2.15rem;
+      font-size: 2.05rem;
       line-height: 1.22;
       font-weight: 600;
       margin-bottom: 14px;
       color: #f8fafc;
     }
 
-    .sj-hero-sub {
-      font-size: 0.98rem;
-      color: #cbd5e1;
-      margin-bottom: 24px;
-    }
+    .sj-hero-sub { font-size: 0.96rem; color: #cbd5e1; margin-bottom: 24px; }
 
-    .sj-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
+    .sj-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
     .sj-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.2s ease;
     }
-
-    .sj-btn-icon {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    .sj-btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .sj-btn-primary:hover {
-      background-color: var(--accent-dark);
-    }
-
+    .sj-btn-icon { width: 16px; height: 16px; flex-shrink: 0; }
+    .sj-btn-primary { background-color: var(--accent); color: #ffffff; }
+    .sj-btn-primary:hover { background-color: var(--accent-dark); }
     .sj-btn-secondary {
       background-color: rgba(255, 255, 255, 0.08);
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.22);
     }
+    .sj-btn-secondary:hover { background-color: rgba(255, 255, 255, 0.16); }
 
-    .sj-btn-secondary:hover {
-      background-color: rgba(255, 255, 255, 0.16);
+    .sj-scorecard {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 18px;
     }
 
-    .sj-philosophy-card {
+    .sj-scorecard-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .sj-scorecard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .sj-sc-tile {
+      display: flex;
+      flex-direction: column;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 22px 24px;
+      border-radius: 10px;
+      padding: 14px 15px;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    .sj-philosophy-label {
-      font-size: 0.72rem;
+    .sj-sc-tile:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    .sj-sc-dim {
+      font-size: 0.7rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #94a3b8;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
       margin-bottom: 8px;
-      font-weight: 600;
     }
 
-    .sj-philosophy-quote {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: 1.05rem;
+    .sj-sc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sj-sc-list li {
+      position: relative;
+      padding-left: 13px;
+      font-size: 0.84rem;
+      font-weight: 400;
       color: #f1f5f9;
-      line-height: 1.5;
+      line-height: 1.38;
     }
 
-    .sj-section {
-      margin-bottom: 0;
+    .sj-sc-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.45em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #7dd3fc;
     }
 
     .sj-section-header {
@@ -201,23 +203,10 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
     }
+    .sj-section-header h2 { font-size: 1.35rem; font-weight: 700; color: var(--bg-slate); }
+    .sj-section-header span { font-size: 0.85rem; color: var(--text-muted); }
 
-    .sj-section-header h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--bg-slate);
-    }
-
-    .sj-section-header span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .sj-projects {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
+    .sj-projects { display: grid; grid-template-columns: 1fr; gap: 18px; }
 
     .sj-project-card {
       background: var(--bg-card);
@@ -225,12 +214,7 @@
       border-radius: var(--radius);
       padding: 24px 26px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .sj-project-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+      scroll-margin-top: 20px;
     }
 
     .sj-project-top {
@@ -238,27 +222,15 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .sj-project-num {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      background: #e0f2fe;
-      color: var(--accent-dark);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .sj-metric-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: #f1f5f9;
+      background: var(--bg-card-tint);
       color: var(--bg-slate);
       border: 1px solid var(--border);
       padding: 4px 10px;
@@ -266,31 +238,91 @@
       white-space: nowrap;
     }
 
-    .sj-project-title {
-      font-size: 1.12rem;
-      font-weight: 700;
+    .sj-project-title { font-size: 1.12rem; font-weight: 700; color: var(--bg-slate); }
+
+    .sj-summary-line {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .sj-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sj-stat-box {
+      background: var(--bg-card-tint);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+    }
+
+    .sj-stat-box strong {
+      display: block;
+      font-size: 0.98rem;
       color: var(--bg-slate);
     }
 
-    .sj-cao-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .sj-cao-item h4 {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #64748b;
-      margin-bottom: 5px;
-    }
-
-    .sj-cao-item p {
-      font-size: 0.88rem;
+    .sj-stat-box span {
+      font-size: 0.79rem;
       color: var(--text-muted);
-      line-height: 1.5;
+    }
+
+    .sj-diagram-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+
+    details.sj-details {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 10px;
+    }
+
+    details.sj-details summary {
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      list-style: none;
+    }
+
+    details.sj-details summary::-webkit-details-marker { display: none; }
+    details.sj-details summary::before { content: '+ '; font-weight: 700; }
+    details.sj-details[open] summary::before { content: '- '; }
+
+    .sj-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .sj-detail-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .sj-detail-item h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--bg-slate);
+      margin-bottom: 4px;
+    }
+
+    .sj-detail-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.48;
     }
 
     .sj-footer {
@@ -306,25 +338,17 @@
       gap: 12px;
       font-size: 0.88rem;
     }
-
-    .sj-footer a {
-      color: #7dd3fc;
-      text-decoration: none;
-    }
+    .sj-footer a { color: #7dd3fc; text-decoration: none; }
 
     @media (max-width: 900px) {
-      .sj-hero {
-        grid-template-columns: 1fr;
-        padding: 32px 26px;
-      }
-      .sj-cao-grid {
-        grid-template-columns: 1fr;
-      }
+      .sj-hero { grid-template-columns: 1fr; padding: 32px 26px; }
+      .sj-stat-row, .sj-detail-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
       body { padding: 10px 12px 20px; }
       .sj-hero h1 { font-size: 1.65rem; }
+      .sj-scorecard-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -333,9 +357,9 @@
     <nav class="sj-topnav" aria-label="Primary Navigation">
       <a class="sj-brand" href="index.html">Sushma Joshi</a>
       <div class="sj-nav-links">
-        <a class="active" href="index.html">Overview</a>
-        <a href="professional-development.html">Professional Development</a>
-        <a href="skills.html">Skills &amp; Credentials</a>
+        <a class="active" href="index.html">Overview &amp; Case Studies</a>
+        <a href="professional-development.html">Growth &amp; Community</a>
+        <a href="skills.html">Capabilities &amp; Stack</a>
       </div>
     </nav>
 
@@ -344,7 +368,7 @@
         <div class="sj-eyebrow">Enterprise Digital Leader &amp; Senior Architect</div>
         <h1>Modernizing B2B/B2C ecosystems, scaling user platforms, and leading digital transformation.</h1>
         <p class="sj-hero-sub">
-          Digital experience executive with 20+ years aligning business strategy with technical execution across global manufacturing and regulated financial services. Currently driving enterprise digital transformation at Terex Corporation alongside graduate studies at Gies College of Business (UIUC).
+          20+ years aligning business strategy with technical execution across global manufacturing and regulated financial services at Terex Corporation and Jackson.
         </p>
         <div class="sj-actions">
           <a class="sj-btn sj-btn-primary" href="mailto:connectwithsushma@gmail.com">
@@ -371,151 +395,157 @@
         </div>
       </div>
 
-      <div class="sj-philosophy-card">
-        <div class="sj-philosophy-label">Leadership Philosophy</div>
-        <p class="sj-philosophy-quote">
-          &ldquo;AI and modern platforms can accelerate execution, but they don't replace judgment. True enterprise value comes from pairing digital experience strategy and strong governance with human accountability.&rdquo;
-        </p>
-      </div>
+      <aside class="sj-scorecard" aria-label="Executive Impact at a Glance">
+        <div class="sj-scorecard-label">Executive Impact at a Glance</div>
+        <div class="sj-scorecard-grid">
+          <a class="sj-sc-tile" href="#case-03">
+            <span class="sj-sc-dim">Financial</span>
+            <ul class="sj-sc-list">
+              <li>Managed $1M+ annual tech budget</li>
+              <li>Merged 15+ websites to cut maintenance costs</li>
+            </ul>
+          </a>
+          <a class="sj-sc-tile" href="#case-01">
+            <span class="sj-sc-dim">Customer</span>
+            <ul class="sj-sc-list">
+              <li>Grew portal users by 400% (to 20,000+/mo)</li>
+              <li>Served 1,000+ global business partners</li>
+            </ul>
+          </a>
+          <a class="sj-sc-tile" href="#case-02">
+            <span class="sj-sc-dim">Internal Process</span>
+            <ul class="sj-sc-list">
+              <li>Sped up product launches (3-week to 2-week sprints)</li>
+              <li>Automated security &amp; data audits across 50+ sites</li>
+            </ul>
+          </a>
+          <a class="sj-sc-tile" href="#case-04">
+            <span class="sj-sc-dim">Learning &amp; Growth</span>
+            <ul class="sj-sc-list">
+              <li>Led &amp; mentored teams of up to 10 engineers &amp; designers</li>
+              <li>Master&rsquo;s in Management &amp; MBA candidate (UIUC)</li>
+            </ul>
+          </a>
+        </div>
+      </aside>
     </section>
 
     <section class="sj-section">
       <div class="sj-section-header">
         <h2>Selected Case Studies</h2>
-        <span>Leadership, Governance, Architecture &amp; Automation</span>
+        <span>Explore the case studies behind these metrics below</span>
       </div>
 
       <div class="sj-projects">
-        <article class="sj-project-card">
+        <article class="sj-project-card" id="case-01">
           <div class="sj-project-top">
-            <span class="sj-project-num">Project 01</span>
-            <span class="sj-metric-pill">5 to 10 Direct Reports</span>
-            <h3 class="sj-project-title">Scaling Engineering &amp; Design Leadership (Jackson)</h3>
-          </div>
-          <div class="sj-cao-grid">
-            <div class="sj-cao-item">
-              <h4>The Challenge</h4>
-              <p>Grow a dependable, high-trust digital team while modernizing core advisor-facing and corporate web platforms.</p>
-            </div>
-            <div class="sj-cao-item">
-              <h4>The Action</h4>
-              <p>Built core front-end foundations for Jackson.com and the Jackson Architect platform before stepping into team leadership, hiring, mentoring, and doubling delivery capacity.</p>
-            </div>
-            <div class="sj-cao-item">
-              <h4>The Outcome</h4>
-              <p>Preserved execution continuity across major transitions, recognized for architectural ownership and delivery reliability.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="sj-project-card">
-          <div class="sj-project-top">
-            <span class="sj-project-num">Project 02</span>
-            <span class="sj-metric-pill">$1M+ Portfolio &bull; 400% Growth &bull; 25+ Sites</span>
+            <span class="sj-project-num">Case Study 01 &bull; Customer</span>
             <h3 class="sj-project-title">Terex B2B Dealer Portal Modernization</h3>
           </div>
-          <div class="sj-cao-grid">
-            <div class="sj-cao-item">
-              <h4>The Challenge</h4>
-              <p>Overhaul legacy dealer systems across a $1M+ annual portfolio (25+ sites) to improve global B2B digital operations and increase engagement across 1,000+ dealers.</p>
-            </div>
-            <div class="sj-cao-item">
-              <h4>The Action</h4>
-              <p>Led cross-functional engineering teams using RICE-prioritized product backlogs backed by GA4, GTM, and BigQuery insights, compressing Agile sprints from 3 weeks to 2.</p>
-            </div>
-            <div class="sj-cao-item">
-              <h4>The Outcome</h4>
-              <p>Scaled platform adoption by 400%, growing active portal users from ~5,000 to over 20,000+ monthly users.</p>
-            </div>
+          <p class="sj-summary-line">
+            Directed the roadmap, architecture, and rollout for Portal 2.0 across 25+ Progress Sitefinity sites serving 1,000+ global business partners while splitting a $1M+ annual budget evenly between maintenance and new capabilities.
+          </p>
+          <div class="sj-stat-row">
+            <div class="sj-stat-box"><strong>~5K to 20K+</strong><span>Monthly active partner users</span></div>
+            <div class="sj-stat-box"><strong>3 wks to 2 wks</strong><span>Compressed Agile sprint cadence</span></div>
+            <div class="sj-stat-box"><strong>1,000+ Partners</strong><span>Global self-service reach</span></div>
           </div>
+          <details class="sj-details">
+            <summary>View delivery &amp; governance approach</summary>
+            <div class="sj-detail-grid">
+              <div class="sj-detail-item">
+                <h4>Prioritization</h4>
+                <p>Managed RICE-scored backlogs grounded in GA4, GTM, and BigQuery behavioral insights.</p>
+              </div>
+              <div class="sj-detail-item">
+                <h4>Sustainability</h4>
+                <p>Transitioned ongoing support for 25+ migrated sites to internal engineering teams for lower operational risk.</p>
+              </div>
+            </div>
+          </details>
         </article>
 
-        <article class="sj-project-card">
+        <article class="sj-project-card" id="case-02">
           <div class="sj-project-top">
-            <span class="sj-project-num">Project 03</span>
-            <span class="sj-metric-pill">15+ Sites Consolidated</span>
+            <span class="sj-project-num">Case Study 02 &bull; Internal Process</span>
+            <h3 class="sj-project-title">2026 AI-Assisted Enterprise Automation</h3>
+          </div>
+          <p class="sj-summary-line">
+            Starting from Python coursework at Gies College of Business (UIUC), paired AI with Python to eliminate manual enterprise bottlenecks, keeping human judgment focused on edge cases and validation.
+          </p>
+          <div class="sj-diagram-wrap" aria-label="AI and Python Automation Architecture">
+            <svg viewBox="0 0 820 120" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="20" width="175" height="80" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="97" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a">DATA SOURCES</text>
+              <text x="97" y="67" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">GA4 &bull; HAR &bull; XML</text>
+              <text x="97" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">Oracle CX &bull; HTML</text>
+
+              <line x1="185" y1="60" x2="225" y2="60" stroke="#0ea5e9" stroke-width="2"/>
+              <polygon points="225,55 235,60 225,65" fill="#0ea5e9"/>
+
+              <rect x="235" y="20" width="185" height="80" rx="10" fill="#0f172a"/>
+              <text x="327" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#7dd3fc">AI + PYTHON PIPELINE</text>
+              <text x="327" y="67" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#e2e8f0">VS Code &bull; Colab</text>
+              <text x="327" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#e2e8f0">Playwright &bull; Parsers</text>
+
+              <line x1="420" y1="60" x2="460" y2="60" stroke="#0ea5e9" stroke-width="2"/>
+              <polygon points="460,55 470,60 460,65" fill="#0ea5e9"/>
+
+              <rect x="470" y="20" width="155" height="80" rx="10" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/>
+              <text x="547" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0284c7">HUMAN REVIEW</text>
+              <text x="547" y="67" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#0f172a">Edge Cases &amp;</text>
+              <text x="547" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#0f172a">Consent Judgment</text>
+
+              <line x1="625" y1="60" x2="665" y2="60" stroke="#0ea5e9" stroke-width="2"/>
+              <polygon points="665,55 675,60 665,65" fill="#0ea5e9"/>
+
+              <rect x="675" y="20" width="135" height="80" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="742" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a">OUTPUTS</text>
+              <text x="742" y="67" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">Clean Feeds &bull; Audits</text>
+              <text x="742" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">CMS Imports</text>
+            </svg>
+          </div>
+          <details class="sj-details" open>
+            <summary>Inspect all 5 automated workflows</summary>
+            <div class="sj-detail-grid">
+              <div class="sj-detail-item">
+                <h4>Multi-Property GA4 Consolidation</h4>
+                <p>Consolidated 7 GA4 properties into Google Sheets with MoM and YoY metrics, bypassing Looker Studio's 5-property limit.</p>
+              </div>
+              <div class="sj-detail-item">
+                <h4>GDPR &amp; HAR Privacy Auditing</h4>
+                <p>Automated collecting 613 HAR files across 56 domains after an initial effort stalled on manual downloads. Expanded testing beyond single pages to catch embedded YouTube consent gaps, flagging 156 critical-risk and 342 high-risk pages.</p>
+              </div>
+              <div class="sj-detail-item">
+                <h4>E-Commerce MPN Segregation</h4>
+                <p>Split 22,000 overlapping MPNs into two Google Merchant Center feeds (genielift.com and myparts.terex.com) with live Oracle CX checks for outlier SKUs.</p>
+              </div>
+              <div class="sj-detail-item">
+                <h4>Dealer Locator Migration &amp; Manuals</h4>
+                <p>Transformed a WordPress XML export of 95 dealer locations into a Sitefinity-ready Excel import sheet, and automated bulk HTML tag updates across ~800 static operator manuals.</p>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="sj-project-card" id="case-03">
+          <div class="sj-project-top">
+            <span class="sj-project-num">Case Study 03 &bull; Financial</span>
             <h3 class="sj-project-title">M&amp;A Digital Governance &amp; Platform Consolidation</h3>
           </div>
-          <div class="sj-cao-grid">
-            <div class="sj-cao-item">
-              <h4>The Challenge</h4>
-              <p>Manage technical integration and alignment of 15+ legacy web properties following a major enterprise merger, ensuring zero downtime and strict brand alignment.</p>
-            </div>
-            <div class="sj-cao-item">
-              <h4>The Action</h4>
-              <p>Established uniform platform governance, consolidated disparate codebases, and coordinated cross-functional internal engineering teams alongside vendor contributors.</p>
-            </div>
-            <div class="sj-cao-item">
-              <h4>The Outcome</h4>
-              <p>Successfully integrated the marketing and dealer sites into the centralized digital portfolio pipeline while optimizing long-term platform delivery.</p>
-            </div>
-          </div>
+          <p class="sj-summary-line">
+            Led post-merger web integration across Terex and REV Group web properties, dealer portals, and e-commerce systems. Harmonized standards, consolidated disparate codebases, and aligned internal and vendor teams across 15+ websites.
+          </p>
         </article>
 
-        <article class="sj-project-card">
+        <article class="sj-project-card" id="case-04">
           <div class="sj-project-top">
-            <span class="sj-project-num">Project 04</span>
-            <span class="sj-metric-pill">613 HAR Files &bull; 56 Domains</span>
-            <h3 class="sj-project-title">AI-Assisted Web Privacy &amp; Risk Automation</h3>
+            <span class="sj-project-num">Case Study 04 &bull; Learning &amp; Growth</span>
+            <h3 class="sj-project-title">Scaling Engineering &amp; Design Leadership (Jackson)</h3>
           </div>
-          <div class="sj-cao-grid">
-            <div class="sj-cao-item">
-              <h4>The Challenge</h4>
-              <p>Assess enterprise web compliance and security vulnerabilities across a large, distributed global web footprint.</p>
-            </div>
-            <div class="sj-cao-item">
-              <h4>The Action</h4>
-              <p>Built a custom data pipeline using Python and Google Colab to systematically parse and analyze 613 HAR files across 56 separate brand domains.</p>
-            </div>
-            <div class="sj-cao-item">
-              <h4>The Outcome</h4>
-              <p>Identified 156 critical-risk and 342 high-risk pages, delivering the precise data architecture required to steer portfolio-wide enterprise remediation.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="sj-project-card">
-          <div class="sj-project-top">
-            <span class="sj-project-num">Project 05</span>
-            <span class="sj-metric-pill">22,000 MPNs Segregated</span>
-            <h3 class="sj-project-title">E-Commerce Catalog Automation &amp; Multi-Tenant Data Integrity</h3>
-          </div>
-          <div class="sj-cao-grid">
-            <div class="sj-cao-item">
-              <h4>The Challenge</h4>
-              <p>Following a B2C website split into two brand domains (genielift.com and myparts.terex.com), a 22,000-product Proof of Concept in Google Merchant Center required rapid data segregation to prevent overlapping MPN errors.</p>
-            </div>
-            <div class="sj-cao-item">
-              <h4>The Action</h4>
-              <p>Designed a local Python script in VS Code with an AI-assisted search algorithm querying the live Oracle CX environment, dynamically parsing ambiguous MPNs and isolating edge-case errors.</p>
-            </div>
-            <div class="sj-cao-item">
-              <h4>The Outcome</h4>
-              <p>Populated clean, separate B2C subaccounts in Google Merchant Center to activate Google Shopping visibility, now informing QA automation exploration with Python &amp; Playwright.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="sj-project-card">
-          <div class="sj-project-top">
-            <span class="sj-project-num">Project 06</span>
-            <span class="sj-metric-pill">3-Year STEM Mentorship</span>
-            <h3 class="sj-project-title">Community STEM Mentorship &amp; Technical Enablement</h3>
-          </div>
-          <div class="sj-cao-grid">
-            <div class="sj-cao-item">
-              <h4>The Challenge</h4>
-              <p>Foundational digital literacy programs often rely on static exercises that limit engagement and fail to reflect real-world development workflows for high school students.</p>
-            </div>
-            <div class="sj-cao-item">
-              <h4>The Action</h4>
-              <p>Served as lead technical workshop speaker and curriculum designer for Women in Technology Tennessee (WiTT), building modular JSBin labs that translate semantic HTML and CSS into accessible concepts.</p>
-            </div>
-            <div class="sj-cao-item">
-              <h4>The Outcome</h4>
-              <p>Empowered students to deploy custom responsive portfolio sites in a single session, demystifying tech careers and creating a reusable open-source curriculum template.</p>
-            </div>
-          </div>
+          <p class="sj-summary-line">
+            Led front-end architecture for the Java-based Jackson Architect platform and the Jackson.com rebuild before expanding an IT organization to 10 engineers, designers, and project leads supporting Variable Annuity Sales and Marketing.
+          </p>
         </article>
       </div>
     </section>
